@@ -8,7 +8,6 @@ public class Motherboard : HardwareComponent
     public string Chipset { get; set; }
     public int TdpWatts { get; set; }
 
-    // Додаткові властивості-аліаси для зручної інтеграції з валідатором сумісності
     public string RamType => SupportedRamType;
     public string MemoryType => SupportedRamType;
 
@@ -32,9 +31,6 @@ public class Motherboard : HardwareComponent
 
     public override int GetTdpWatts() => TdpWatts;
 
-    /// <summary>
-    /// Оцінка класу материнської плати на основі чіпсета, типу ОЗП та форм-фактора.
-    /// </summary>
     public override int GetPerformanceScore()
     {
         int score = 300;

@@ -5,7 +5,6 @@ public class PowerSupply : HardwareComponent
     public int Wattage { get; set; }
     public string EfficiencyRating { get; set; }
 
-    // Додаткові властивості-аліаси для сумісності
     public int MaxWattage => Wattage;
     public int NominalPowerWatts => Wattage;
     public string Certificate => EfficiencyRating;
@@ -22,15 +21,8 @@ public class PowerSupply : HardwareComponent
         EfficiencyRating = efficiencyRating;
     }
 
-    /// <summary>
-    /// Блок живлення забезпечує енергію системі, тому власне споживання від лінії живлення компонентів = 0 Вт.
-    /// Номінальна потужність БЖ доступна через властивість Wattage / MaxWattage.
-    /// </summary>
     public override int GetTdpWatts() => 0;
 
-    /// <summary>
-    /// Оцінка якості та запасу потужності блока живлення з урахуванням сертифіката 80 PLUS.
-    /// </summary>
     public override int GetPerformanceScore()
     {
         double efficiencyBonus = GetEfficiencyPercentage() / 100.0;

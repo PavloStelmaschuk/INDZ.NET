@@ -9,7 +9,6 @@ public class Processor : HardwareComponent
     public string SupportedRamType { get; set; }
     public int TdpWatts { get; set; }
 
-    // Додаткові властивості-аліаси для зручної інтеграції з модулем валідації збірки
     public double ClockSpeedGhz => FrequencyGhz;
     public string RamType => SupportedRamType;
     public string MemoryType => SupportedRamType;
@@ -36,10 +35,6 @@ public class Processor : HardwareComponent
 
     public override int GetTdpWatts() => TdpWatts;
 
-    /// <summary>
-    /// Формула розрахунку продуктивності процесора:
-    /// враховує кількість ядер, потоків, тактову частоту та бонус пропускної здатності DDR5.
-    /// </summary>
     public override int GetPerformanceScore()
     {
         double baseScore = (Cores * 180 + Threads * 60) * (FrequencyGhz / 3.5);

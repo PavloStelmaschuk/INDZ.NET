@@ -7,7 +7,6 @@ public class GraphicsCard : HardwareComponent
     public int TdpWatts { get; set; }
     public string MemoryType { get; set; }
 
-    // Додаткові властивості-аліаси для сумісності
     public int MemoryGb => VramGb;
     public int FrequencyMhz => CoreClockMhz;
 
@@ -29,27 +28,16 @@ public class GraphicsCard : HardwareComponent
 
     public override int GetTdpWatts() => TdpWatts;
 
-    /// <summary>
-    /// Формула ігрової продуктивності (Gaming Score):
-    /// висока вага частоти GPU та обсягу відеопам'яті.
-    /// </summary>
     public int GetGamingScore()
     {
         return (int)Math.Round((VramGb * 220) + (CoreClockMhz * 1.45) + (TdpWatts * 3.2));
     }
 
-    /// <summary>
-    /// Формула робочої продуктивності (Workstation / Rendering Score):
-    /// підвищена вага обсягу VRAM для 3D-рендерингу та AI-задач.
-    /// </summary>
     public int GetWorkstationScore()
     {
         return (int)Math.Round((VramGb * 310) + (CoreClockMhz * 1.15) + (TdpWatts * 2.8));
     }
 
-    /// <summary>
-    /// Загальний індекс продуктивності відеокарти (середньозважений ігровий та робочий показник).
-    /// </summary>
     public override int GetPerformanceScore()
     {
         return (int)Math.Round(GetGamingScore() * 0.65 + GetWorkstationScore() * 0.35);
