@@ -43,25 +43,10 @@ public class CatalogController : Controller
         new PowerSupply("Straight Power 12 1000W", "be quiet!", 8999m, 1000, "80+ Platinum")
     };
 
-    public static Processor? SelectedProcessor { get; set; } = _processors[0];
-    public static GraphicsCard? SelectedGraphicsCard { get; set; } = _graphicsCards[1];
-    public static Motherboard? SelectedMotherboard { get; set; } = _motherboards[0];
-    public static PowerSupply? SelectedPowerSupply { get; set; } = _powerSupplies[2];
-
     public static IReadOnlyList<Processor> GetProcessors() => _processors;
     public static IReadOnlyList<GraphicsCard> GetGraphicsCards() => _graphicsCards;
     public static IReadOnlyList<Motherboard> GetMotherboards() => _motherboards;
     public static IReadOnlyList<PowerSupply> GetPowerSupplies() => _powerSupplies;
-
-    public static List<HardwareComponent> GetSelectedComponents()
-    {
-        var list = new List<HardwareComponent>();
-        if (SelectedProcessor != null) list.Add(SelectedProcessor);
-        if (SelectedMotherboard != null) list.Add(SelectedMotherboard);
-        if (SelectedGraphicsCard != null) list.Add(SelectedGraphicsCard);
-        if (SelectedPowerSupply != null) list.Add(SelectedPowerSupply);
-        return list;
-    }
 
     [HttpGet]
     public IActionResult Index(
@@ -106,6 +91,8 @@ public class CatalogController : Controller
         allFiltered.AddRange(filteredGraphicsCards);
         allFiltered.AddRange(filteredPowerSupplies);
 
+        var currentBuild = BuildController.CurrentBuild;
+
         var viewModel = new CatalogViewModel
         {
             Processors = filteredProcessors,
@@ -127,10 +114,10 @@ public class CatalogController : Controller
                 .Distinct()
                 .OrderBy(r => r)
                 .ToList(),
-            SelectedProcessor = SelectedProcessor,
-            SelectedGraphicsCard = SelectedGraphicsCard,
-            SelectedMotherboard = SelectedMotherboard,
-            SelectedPowerSupply = SelectedPowerSupply,
+            SelectedProcessor = currentBuild.Cpu as Processor,
+            SelectedGraphicsCard = currentBuild.Gpu as GraphicsCard,
+            SelectedMotherboard = currentBuild.Motherboard as Motherboard,
+            SelectedPowerSupply = currentBuild.Psu as PowerSupply,
             StatusMessage = TempData["StatusMessage"] as string
         };
 
@@ -146,13 +133,15 @@ public class CatalogController : Controller
         string ramType = "All",
         string? search = null)
     {
+        var currentBuild = BuildController.CurrentBuild;
+
         switch (componentType?.ToUpperInvariant())
         {
             case "CPU":
                 var cpu = _processors.FirstOrDefault(p => p.Name.Equals(name, StringComparison.OrdinalIgnoreCase));
                 if (cpu != null)
                 {
-                    SelectedProcessor = cpu;
+                    currentBuild.Cpu = cpu;
                     TempData["StatusMessage"] = $"Процесор {cpu.Manufacturer} {cpu.Name} додано до поточної збірки.";
                 }
                 break;
@@ -161,7 +150,7 @@ public class CatalogController : Controller
                 var gpu = _graphicsCards.FirstOrDefault(g => g.Name.Equals(name, StringComparison.OrdinalIgnoreCase));
                 if (gpu != null)
                 {
-                    SelectedGraphicsCard = gpu;
+                    currentBuild.Gpu = gpu;
                     TempData["StatusMessage"] = $"Відеокарту {gpu.Manufacturer} {gpu.Name} додано до поточної збірки.";
                 }
                 break;
@@ -170,7 +159,7 @@ public class CatalogController : Controller
                 var mb = _motherboards.FirstOrDefault(m => m.Name.Equals(name, StringComparison.OrdinalIgnoreCase));
                 if (mb != null)
                 {
-                    SelectedMotherboard = mb;
+                    currentBuild.Motherboard = mb;
                     TempData["StatusMessage"] = $"Материнську плату {mb.Manufacturer} {mb.Name} додано до поточної збірки.";
                 }
                 break;
@@ -179,7 +168,8 @@ public class CatalogController : Controller
                 var psu = _powerSupplies.FirstOrDefault(p => p.Name.Equals(name, StringComparison.OrdinalIgnoreCase));
                 if (psu != null)
                 {
-                    SelectedPowerSupply = psu;
+                    currentBuild.Psu = psu;
+                    currentBuild.PsuWattage = psu.Wattage;
                     TempData["StatusMessage"] = $"Блок живлення {psu.Manufacturer} {psu.Name} додано до поточної збірки.";
                 }
                 break;
@@ -195,10 +185,7 @@ public class CatalogController : Controller
         string ramType = "All",
         string? search = null)
     {
-        SelectedProcessor = null;
-        SelectedGraphicsCard = null;
-        SelectedMotherboard = null;
-        SelectedPowerSupply = null;
+        BuildController.CurrentBuild.Clear();
         TempData["StatusMessage"] = "Вибір комплектуючих у збірці очищено.";
 
         return RedirectToAction(nameof(Index), new { category, socket, ramType, search });

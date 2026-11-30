@@ -59,7 +59,7 @@ public class Motherboard : HardwareComponent
 
     public override string GetCompatibilityKey()
     {
-        return $"MB|Socket:{Socket}|RAM:{SupportedRamType}|FormFactor:{FormFactor}";
+        return $"{Socket}|{SupportedRamType}";
     }
 
     public string GetSpecifications()
@@ -69,6 +69,6 @@ public class Motherboard : HardwareComponent
 
     public override string ToString()
     {
-        return $"[MB] {Manufacturer} {Name} ({GetSpecifications()}) — {Price:N0} грн";
+        return $"{Manufacturer} {Name} ({Socket}, {Chipset}, {SupportedRamType}, {FormFactor})";
     }
 }

@@ -30,12 +30,12 @@ public class GraphicsCard : HardwareComponent
 
     public int GetGamingScore()
     {
-        return (int)Math.Round((VramGb * 220) + (CoreClockMhz * 1.45) + (TdpWatts * 3.2));
+        return (int)Math.Round((VramGb * 75) + (CoreClockMhz * 0.35) + (TdpWatts * 1.6));
     }
 
     public int GetWorkstationScore()
     {
-        return (int)Math.Round((VramGb * 310) + (CoreClockMhz * 1.15) + (TdpWatts * 2.8));
+        return (int)Math.Round((VramGb * 105) + (CoreClockMhz * 0.28) + (TdpWatts * 1.4));
     }
 
     public override int GetPerformanceScore()
@@ -45,7 +45,7 @@ public class GraphicsCard : HardwareComponent
 
     public override string GetCompatibilityKey()
     {
-        return $"GPU|VRAM:{VramGb}GB|TDP:{TdpWatts}W";
+        return $"{VramGb}GB|{MemoryType}";
     }
 
     public string GetSpecifications()
@@ -55,6 +55,6 @@ public class GraphicsCard : HardwareComponent
 
     public override string ToString()
     {
-        return $"[GPU] {Manufacturer} {Name} ({GetSpecifications()}) — {Price:N0} грн";
+        return $"{Manufacturer} {Name} ({VramGb} ГБ {MemoryType}, {CoreClockMhz} МГц)";
     }
 }

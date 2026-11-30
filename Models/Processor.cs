@@ -37,14 +37,14 @@ public class Processor : HardwareComponent
 
     public override int GetPerformanceScore()
     {
-        double baseScore = (Cores * 180 + Threads * 60) * (FrequencyGhz / 3.5);
-        double ramMultiplier = SupportedRamType.Contains("DDR5", StringComparison.OrdinalIgnoreCase) ? 1.12 : 1.0;
+        double baseScore = (Cores * 110 + Threads * 40) * (FrequencyGhz / 4.0);
+        double ramMultiplier = SupportedRamType.Contains("DDR5", StringComparison.OrdinalIgnoreCase) ? 1.15 : 1.0;
         return (int)Math.Round(baseScore * ramMultiplier);
     }
 
     public override string GetCompatibilityKey()
     {
-        return $"CPU|Socket:{Socket}|RAM:{SupportedRamType}";
+        return $"{Socket}|{SupportedRamType}";
     }
 
     public string GetSpecifications()
@@ -54,6 +54,6 @@ public class Processor : HardwareComponent
 
     public override string ToString()
     {
-        return $"[CPU] {Manufacturer} {Name} ({GetSpecifications()}) — {Price:N0} грн";
+        return $"{Manufacturer} {Name} ({Socket}, {Cores} ядер, {FrequencyGhz:F1} ГГц, {SupportedRamType})";
     }
 }

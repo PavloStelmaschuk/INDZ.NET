@@ -46,7 +46,7 @@ public class PowerSupply : HardwareComponent
 
     public override string GetCompatibilityKey()
     {
-        return $"PSU|Wattage:{Wattage}W|Cert:{EfficiencyRating}";
+        return $"{Wattage}W";
     }
 
     public string GetSpecifications()
@@ -56,6 +56,6 @@ public class PowerSupply : HardwareComponent
 
     public override string ToString()
     {
-        return $"[PSU] {Manufacturer} {Name} ({GetSpecifications()}) — {Price:N0} грн";
+        return $"{Manufacturer} {Name} ({Wattage} Вт, {EfficiencyRating})";
     }
 }
