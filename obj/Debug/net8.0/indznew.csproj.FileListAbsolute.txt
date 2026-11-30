@@ -1,0 +1,15 @@
+/Users/pavlo/cs/csharp/indznew/bin/Debug/net8.0/indznew
+/Users/pavlo/cs/csharp/indznew/bin/Debug/net8.0/indznew.deps.json
+/Users/pavlo/cs/csharp/indznew/bin/Debug/net8.0/indznew.runtimeconfig.json
+/Users/pavlo/cs/csharp/indznew/bin/Debug/net8.0/indznew.dll
+/Users/pavlo/cs/csharp/indznew/bin/Debug/net8.0/indznew.pdb
+/Users/pavlo/cs/csharp/indznew/obj/Debug/net8.0/indznew.GeneratedMSBuildEditorConfig.editorconfig
+/Users/pavlo/cs/csharp/indznew/obj/Debug/net8.0/indznew.AssemblyInfoInputs.cache
+/Users/pavlo/cs/csharp/indznew/obj/Debug/net8.0/indznew.AssemblyInfo.cs
+/Users/pavlo/cs/csharp/indznew/obj/Debug/net8.0/indznew.csproj.CoreCompileInputs.cache
+/Users/pavlo/cs/csharp/indznew/obj/Debug/net8.0/indznew.sourcelink.json
+/Users/pavlo/cs/csharp/indznew/obj/Debug/net8.0/indznew.dll
+/Users/pavlo/cs/csharp/indznew/obj/Debug/net8.0/refint/indznew.dll
+/Users/pavlo/cs/csharp/indznew/obj/Debug/net8.0/indznew.pdb
+/Users/pavlo/cs/csharp/indznew/obj/Debug/net8.0/indznew.genruntimeconfig.cache
+/Users/pavlo/cs/csharp/indznew/obj/Debug/net8.0/ref/indznew.dll
