@@ -1,1 +1,91 @@
+@model frontend.Models.BuildViewModel
+@{
+    ViewData["Title"] = "Поточна збірка ПК";
+}
 
+<h1>Поточна збірка ПК</h1>
+
+<div class="card">
+    <h2>Статус сумісності</h2>
+    @if (Model.IsCompatible)
+    {
+        <p class="badge-ok">Усі обрані комплектуючі сумісні!</p>
+    }
+    else
+    {
+        <p class="badge-error">Виявлено проблеми сумісності:</p>
+        <ul>
+            @foreach (var error in Model.Errors)
+            {
+                <li class="badge-error">@error</li>
+            }
+        </ul>
+    }
+
+    @if (Model.Warnings.Count > 0)
+    {
+        <h3>Попередження</h3>
+        <ul>
+            @foreach (var warning in Model.Warnings)
+            {
+                <li>@warning</li>
+            }
+        </ul>
+    }
+</div>
+
+<div class="card">
+    <h2>Обрані комплектуючі</h2>
+    <table style="width: 100%; border-collapse: collapse; margin-top: 10px;">
+        <thead>
+            <tr style="text-align: left; border-bottom: 1px solid #e2e8f0;">
+                <th style="padding: 8px 0;">Категорія</th>
+                <th style="padding: 8px 0;">Модель</th>
+                <th style="padding: 8px 0;">TDP</th>
+                <th style="padding: 8px 0;">Ціна</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr style="border-bottom: 1px solid #f1f5f9;">
+                <td style="padding: 8px 0;">Процесор (CPU)</td>
+                <td>@(Model.Cpu?.ToString() ?? "Не обрано")</td>
+                <td>@(Model.Cpu != null ? $"{Model.Cpu.GetTdpWatts()} Вт" : "-")</td>
+                <td>@(Model.Cpu != null ? $"{Model.Cpu.Price} грн" : "-")</td>
+            </tr>
+            <tr style="border-bottom: 1px solid #f1f5f9;">
+                <td style="padding: 8px 0;">Відеокарта (GPU)</td>
+                <td>@(Model.Gpu?.ToString() ?? "Не обрано")</td>
+                <td>@(Model.Gpu != null ? $"{Model.Gpu.GetTdpWatts()} Вт" : "-")</td>
+                <td>@(Model.Gpu != null ? $"{Model.Gpu.Price} грн" : "-")</td>
+            </tr>
+            <tr style="border-bottom: 1px solid #f1f5f9;">
+                <td style="padding: 8px 0;">Материнська плата</td>
+                <td>@(Model.Motherboard?.ToString() ?? "Не обрано")</td>
+                <td>@(Model.Motherboard != null ? $"{Model.Motherboard.GetTdpWatts()} Вт" : "-")</td>
+                <td>@(Model.Motherboard != null ? $"{Model.Motherboard.Price} грн" : "-")</td>
+            </tr>
+            <tr>
+                <td style="padding: 8px 0;">Блок живлення (PSU)</td>
+                <td>@(Model.Psu?.ToString() ?? "Не обрано")</td>
+                <td>@(Model.ActualPsuWatts > 0 ? $"{Model.ActualPsuWatts} Вт" : "-")</td>
+                <td>@(Model.Psu != null ? $"{Model.Psu.Price} грн" : "-")</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<div class="card">
+    <h2>Підсумки та продуктивність</h2>
+    <p><strong>Загальна ціна:</strong> @Model.TotalPrice грн</p>
+    <p><strong>Споживання системи:</strong> @Model.TotalTdpWatts Вт (рекомендований БЖ із запасом +20%: @Model.RecommendedPsuWatts Вт)</p>
+    <p><strong>Вузьке місце (Bottleneck):</strong> @Model.BottleneckMessage</p>
+    <p><strong>Загальний індекс продуктивності:</strong> @Model.PerformanceScore балів</p>
+    <p><strong>Очікуваний FPS-рейтинг (Full HD):</strong> ~@Model.EstimatedFps FPS</p>
+</div>
+
+<div style="display: flex; gap: 12px; margin-top: 16px;">
+    <a class="btn" asp-controller="Catalog" asp-action="Index">Перейти до каталогу</a>
+    <form asp-controller="Build" asp-action="Clear" method="post">
+        <button type="submit" class="btn" style="background-color: #64748b;">Очистити збірку</button>
+    </form>
+</div>
