@@ -1,1 +1,560 @@
+@model frontend.Models.CatalogViewModel
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Каталог комплектуючих";
+}
 
+<style>
+    .catalog-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        flex-wrap: wrap;
+        gap: 16px;
+        margin-bottom: 20px;
+    }
+    .catalog-title h1 {
+        font-size: 1.7rem;
+        color: #0f172a;
+        margin-bottom: 4px;
+    }
+    .catalog-title p {
+        color: #475569;
+        font-size: 0.95rem;
+    }
+    .status-banner {
+        background: #dcfce7;
+        border: 1px solid #86efac;
+        color: #166534;
+        padding: 12px 16px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+        font-weight: 500;
+    }
+    .summary-bar {
+        background: #1e293b;
+        color: #f8fafc;
+        border-radius: 10px;
+        padding: 18px;
+        margin-bottom: 22px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 16px;
+    }
+    .summary-slots {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 10px;
+        flex: 1;
+    }
+    .slot-chip {
+        background: #334155;
+        padding: 10px 12px;
+        border-radius: 8px;
+        font-size: 0.85rem;
+    }
+    .slot-chip .slot-label {
+        color: #94a3b8;
+        font-size: 0.78rem;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        display: block;
+    }
+    .slot-chip .slot-val {
+        color: #fff;
+        font-weight: 600;
+        display: block;
+        margin-top: 2px;
+    }
+    .summary-totals {
+        min-width: 220px;
+        text-align: right;
+    }
+    .summary-totals .total-price {
+        font-size: 1.35rem;
+        font-weight: 700;
+        color: #38bdf8;
+    }
+    .summary-totals .total-tdp {
+        font-size: 0.88rem;
+        color: #cbd5e1;
+        margin-bottom: 8px;
+    }
+    .filter-form {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: flex-end;
+    }
+    .filter-group {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+    .filter-group label {
+        font-size: 0.82rem;
+        font-weight: 600;
+        color: #475569;
+    }
+    .filter-group select,
+    .filter-group input {
+        padding: 8px 12px;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        font-size: 0.92rem;
+        background: #fff;
+    }
+    .section-heading {
+        font-size: 1.25rem;
+        color: #1e293b;
+        margin: 24px 0 12px;
+        padding-bottom: 6px;
+        border-bottom: 2px solid #e2e8f0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .components-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+        gap: 16px;
+    }
+    .component-card {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        border: 1px solid #e2e8f0;
+        transition: box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+    .component-card:hover {
+        box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+    }
+    .component-card.selected-card {
+        border: 2px solid #2563eb;
+        background: #f8fafc;
+    }
+    .comp-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 8px;
+        margin-bottom: 10px;
+    }
+    .comp-brand {
+        font-size: 0.78rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        color: #2563eb;
+        background: #dbeafe;
+        padding: 2px 8px;
+        border-radius: 4px;
+        display: inline-block;
+        margin-bottom: 4px;
+    }
+    .comp-name {
+        font-size: 1.08rem;
+        font-weight: 700;
+        color: #0f172a;
+    }
+    .comp-price {
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: #0f172a;
+        white-space: nowrap;
+    }
+    .specs-list {
+        list-style: none;
+        margin: 8px 0 14px;
+        padding: 0;
+        font-size: 0.88rem;
+        color: #334155;
+    }
+    .specs-list li {
+        padding: 4px 0;
+        border-bottom: 1px dashed #e2e8f0;
+        display: flex;
+        justify-content: space-between;
+    }
+    .specs-list li span.spec-key {
+        color: #64748b;
+    }
+    .specs-list li span.spec-val {
+        font-weight: 600;
+        color: #1e293b;
+    }
+    .card-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        margin-top: auto;
+        padding-top: 8px;
+    }
+    .score-pill {
+        font-size: 0.82rem;
+        font-weight: 600;
+        color: #0369a1;
+        background: #e0f2fe;
+        padding: 4px 10px;
+        border-radius: 999px;
+    }
+    .btn-selected {
+        background-color: #15803d;
+    }
+    .btn-selected:hover {
+        background-color: #166534;
+    }
+    .btn-secondary {
+        background-color: #64748b;
+    }
+    .btn-secondary:hover {
+        background-color: #475569;
+    }
+</style>
+
+<div class="catalog-header">
+    <div class="catalog-title">
+        <h1>Каталог комплектуючих ПК</h1>
+        <p>Оберіть процесор, материнську плату, відеокарту та блок живлення для вашої конфігурації</p>
+    </div>
+</div>
+
+@if (!string.IsNullOrEmpty(Model.StatusMessage))
+{
+    <div class="status-banner">
+        @Model.StatusMessage
+    </div>
+}
+
+<div class="summary-bar">
+    <div class="summary-slots">
+        <div class="slot-chip">
+            <span class="slot-label">Процесор (CPU)</span>
+            <span class="slot-val">
+                @(Model.SelectedProcessor != null
+                    ? $"{Model.SelectedProcessor.Manufacturer} {Model.SelectedProcessor.Name} ({Model.SelectedProcessor.Socket})"
+                    : "Не обрано")
+            </span>
+        </div>
+        <div class="slot-chip">
+            <span class="slot-label">Материнська плата (MB)</span>
+            <span class="slot-val">
+                @(Model.SelectedMotherboard != null
+                    ? $"{Model.SelectedMotherboard.Manufacturer} {Model.SelectedMotherboard.Name} ({Model.SelectedMotherboard.Socket}, {Model.SelectedMotherboard.SupportedRamType})"
+                    : "Не обрано")
+            </span>
+        </div>
+        <div class="slot-chip">
+            <span class="slot-label">Відеокарта (GPU)</span>
+            <span class="slot-val">
+                @(Model.SelectedGraphicsCard != null
+                    ? $"{Model.SelectedGraphicsCard.Manufacturer} {Model.SelectedGraphicsCard.Name} ({Model.SelectedGraphicsCard.VramGb} ГБ)"
+                    : "Не обрано")
+            </span>
+        </div>
+        <div class="slot-chip">
+            <span class="slot-label">Блок живлення (PSU)</span>
+            <span class="slot-val">
+                @(Model.SelectedPowerSupply != null
+                    ? $"{Model.SelectedPowerSupply.Manufacturer} {Model.SelectedPowerSupply.Name} ({Model.SelectedPowerSupply.Wattage} Вт)"
+                    : "Не обрано")
+            </span>
+        </div>
+    </div>
+
+    <div class="summary-totals">
+        <div class="total-price">@Model.SelectedTotalPrice.ToString("N0") грн</div>
+        <div class="total-tdp">
+            Споживання системи (TDP): <strong>@Model.SelectedTotalTdpWatts Вт</strong>
+            @if (Model.SelectedPowerSupply != null)
+            {
+                <span> / БЖ: <strong>@Model.SelectedPowerSupply.Wattage Вт</strong></span>
+            }
+        </div>
+        <div style="display: flex; gap: 8px; justify-content: flex-end;">
+            <form asp-controller="Catalog" asp-action="ClearBuild" method="post" style="display:inline;">
+                <input type="hidden" name="category" value="@Model.SelectedCategory" />
+                <input type="hidden" name="socket" value="@Model.SelectedSocket" />
+                <input type="hidden" name="ramType" value="@Model.SelectedRamType" />
+                <input type="hidden" name="search" value="@Model.SearchQuery" />
+                <button type="submit" class="btn btn-secondary">Очистити</button>
+            </form>
+            <a asp-controller="Build" asp-action="Index" class="btn">Перевірити збірку (@Model.SelectedCount/4) &rarr;</a>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <form asp-controller="Catalog" asp-action="Index" method="get" class="filter-form">
+        <div class="filter-group">
+            <label for="category">Категорія деталей</label>
+            <select id="category" name="category">
+                <option value="All" selected="@(Model.SelectedCategory == "All")">Усі категорії</option>
+                <option value="CPU" selected="@(Model.SelectedCategory == "CPU")">Процесори (CPU)</option>
+                <option value="MB" selected="@(Model.SelectedCategory == "MB")">Материнські плати (MB)</option>
+                <option value="GPU" selected="@(Model.SelectedCategory == "GPU")">Відеокарти (GPU)</option>
+                <option value="PSU" selected="@(Model.SelectedCategory == "PSU")">Блоки живлення (PSU)</option>
+            </select>
+        </div>
+
+        <div class="filter-group">
+            <label for="socket">Сокет (CPU / MB)</label>
+            <select id="socket" name="socket">
+                <option value="All" selected="@(Model.SelectedSocket == "All")">Усі сокети</option>
+                @foreach (var s in Model.AvailableSockets)
+                {
+                    <option value="@s" selected="@(Model.SelectedSocket == s)">@s</option>
+                }
+            </select>
+        </div>
+
+        <div class="filter-group">
+            <label for="ramType">Тип ОЗП (DDR4 / DDR5)</label>
+            <select id="ramType" name="ramType">
+                <option value="All" selected="@(Model.SelectedRamType == "All")">Усі типи ОЗП</option>
+                @foreach (var r in Model.AvailableRamTypes)
+                {
+                    <option value="@r" selected="@(Model.SelectedRamType == r)">@r</option>
+                }
+            </select>
+        </div>
+
+        <div class="filter-group" style="flex: 1; min-width: 180px;">
+            <label for="search">Пошук за назвою або брендом</label>
+            <input type="text" id="search" name="search" value="@Model.SearchQuery" placeholder="Наприклад: Ryzen, RTX 4070, MSI..." />
+        </div>
+
+        <div class="filter-group" style="flex-direction: row; gap: 8px;">
+            <button type="submit" class="btn">Застосувати фільтр</button>
+            <a asp-controller="Catalog" asp-action="Index" class="btn btn-secondary">Скинути</a>
+        </div>
+    </form>
+</div>
+
+@if (Model.Processors.Any())
+{
+    <h2 class="section-heading">
+        <span>Процесори (CPU)</span>
+        <span style="font-size: 0.9rem; color: #64748b;">Знайдено: @Model.Processors.Count</span>
+    </h2>
+    <div class="components-grid">
+        @foreach (var cpu in Model.Processors)
+        {
+            bool isSelected = Model.SelectedProcessor?.Name == cpu.Name;
+            <div class="card component-card @(isSelected ? "selected-card" : "")">
+                <div>
+                    <div class="comp-header">
+                        <div>
+                            <span class="comp-brand">@cpu.Manufacturer</span>
+                            <div class="comp-name">@cpu.Name</div>
+                        </div>
+                        <div class="comp-price">@cpu.Price.ToString("N0") грн</div>
+                    </div>
+
+                    <ul class="specs-list">
+                        <li><span class="spec-key">Сокет:</span> <span class="spec-val">@cpu.Socket</span></li>
+                        <li><span class="spec-key">Ядра / Потоки:</span> <span class="spec-val">@cpu.Cores ядер / @cpu.Threads потоків</span></li>
+                        <li><span class="spec-key">Тактова частота:</span> <span class="spec-val">@cpu.FrequencyGhz.ToString("F1") ГГц</span></li>
+                        <li><span class="spec-key">Підтримка ОЗП:</span> <span class="spec-val">@cpu.SupportedRamType</span></li>
+                        <li><span class="spec-key">Енергоспоживання (TDP):</span> <span class="spec-val">@cpu.GetTdpWatts() Вт</span></li>
+                    </ul>
+                </div>
+
+                <div class="card-footer">
+                    <span class="score-pill">Рейтинг CPU: @cpu.GetPerformanceScore()</span>
+                    <form asp-controller="Catalog" asp-action="SelectComponent" method="post">
+                        <input type="hidden" name="componentType" value="CPU" />
+                        <input type="hidden" name="name" value="@cpu.Name" />
+                        <input type="hidden" name="category" value="@Model.SelectedCategory" />
+                        <input type="hidden" name="socket" value="@Model.SelectedSocket" />
+                        <input type="hidden" name="ramType" value="@Model.SelectedRamType" />
+                        <input type="hidden" name="search" value="@Model.SearchQuery" />
+                        <button type="submit" class="btn @(isSelected ? "btn-selected" : "")">
+                            @(isSelected ? "✓ Обрано в збірку" : "+ Додати в збірку")
+                        </button>
+                    </form>
+                </div>
+            </div>
+        }
+    </div>
+}
+
+@if (Model.Motherboards.Any())
+{
+    <h2 class="section-heading">
+        <span>Материнські плати (Motherboards)</span>
+        <span style="font-size: 0.9rem; color: #64748b;">Знайдено: @Model.Motherboards.Count</span>
+    </h2>
+    <div class="components-grid">
+        @foreach (var mb in Model.Motherboards)
+        {
+            bool isSelected = Model.SelectedMotherboard?.Name == mb.Name;
+            bool isCompatibleWithSelectedCpu = Model.SelectedProcessor == null || mb.IsCompatibleWithProcessor(Model.SelectedProcessor);
+            <div class="card component-card @(isSelected ? "selected-card" : "")">
+                <div>
+                    <div class="comp-header">
+                        <div>
+                            <span class="comp-brand">@mb.Manufacturer</span>
+                            <div class="comp-name">@mb.Name</div>
+                        </div>
+                        <div class="comp-price">@mb.Price.ToString("N0") грн</div>
+                    </div>
+
+                    <ul class="specs-list">
+                        <li><span class="spec-key">Сокет:</span> <span class="spec-val">@mb.Socket</span></li>
+                        <li><span class="spec-key">Чіпсет:</span> <span class="spec-val">@mb.Chipset</span></li>
+                        <li><span class="spec-key">Підтримуваний тип ОЗП:</span> <span class="spec-val">@mb.SupportedRamType</span></li>
+                        <li><span class="spec-key">Форм-фактор:</span> <span class="spec-val">@mb.FormFactor</span></li>
+                        <li>
+                            <span class="spec-key">Сумісність з обраним CPU:</span>
+                            @if (Model.SelectedProcessor == null)
+                            {
+                                <span class="spec-val">CPU не обрано</span>
+                            }
+                            else if (isCompatibleWithSelectedCpu)
+                            {
+                                <span class="badge-ok">Сумісна</span>
+                            }
+                            else
+                            {
+                                <span class="badge-error">Інший сокет/ОЗП</span>
+                            }
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="card-footer">
+                    <span class="score-pill">Індекс плати: @mb.GetPerformanceScore()</span>
+                    <form asp-controller="Catalog" asp-action="SelectComponent" method="post">
+                        <input type="hidden" name="componentType" value="MB" />
+                        <input type="hidden" name="name" value="@mb.Name" />
+                        <input type="hidden" name="category" value="@Model.SelectedCategory" />
+                        <input type="hidden" name="socket" value="@Model.SelectedSocket" />
+                        <input type="hidden" name="ramType" value="@Model.SelectedRamType" />
+                        <input type="hidden" name="search" value="@Model.SearchQuery" />
+                        <button type="submit" class="btn @(isSelected ? "btn-selected" : "")">
+                            @(isSelected ? "✓ Обрано в збірку" : "+ Додати в збірку")
+                        </button>
+                    </form>
+                </div>
+            </div>
+        }
+    </div>
+}
+
+@if (Model.GraphicsCards.Any())
+{
+    <h2 class="section-heading">
+        <span>Відеокарти (Graphics Cards)</span>
+        <span style="font-size: 0.9rem; color: #64748b;">Знайдено: @Model.GraphicsCards.Count</span>
+    </h2>
+    <div class="components-grid">
+        @foreach (var gpu in Model.GraphicsCards)
+        {
+            bool isSelected = Model.SelectedGraphicsCard?.Name == gpu.Name;
+            <div class="card component-card @(isSelected ? "selected-card" : "")">
+                <div>
+                    <div class="comp-header">
+                        <div>
+                            <span class="comp-brand">@gpu.Manufacturer</span>
+                            <div class="comp-name">@gpu.Name</div>
+                        </div>
+                        <div class="comp-price">@gpu.Price.ToString("N0") грн</div>
+                    </div>
+
+                    <ul class="specs-list">
+                        <li><span class="spec-key">Обсяг відеопам'яті:</span> <span class="spec-val">@gpu.VramGb ГБ @gpu.MemoryType</span></li>
+                        <li><span class="spec-key">Частота ядра (Boost):</span> <span class="spec-val">@gpu.CoreClockMhz МГц</span></li>
+                        <li><span class="spec-key">Енергоспоживання (TDP):</span> <span class="spec-val">@gpu.GetTdpWatts() Вт</span></li>
+                        <li><span class="spec-key">Ігрова продуктивність:</span> <span class="spec-val">@gpu.GetGamingScore() балів</span></li>
+                        <li><span class="spec-key">Робоча продуктивність:</span> <span class="spec-val">@gpu.GetWorkstationScore() балів</span></li>
+                    </ul>
+                </div>
+
+                <div class="card-footer">
+                    <span class="score-pill">Рейтинг GPU: @gpu.GetPerformanceScore()</span>
+                    <form asp-controller="Catalog" asp-action="SelectComponent" method="post">
+                        <input type="hidden" name="componentType" value="GPU" />
+                        <input type="hidden" name="name" value="@gpu.Name" />
+                        <input type="hidden" name="category" value="@Model.SelectedCategory" />
+                        <input type="hidden" name="socket" value="@Model.SelectedSocket" />
+                        <input type="hidden" name="ramType" value="@Model.SelectedRamType" />
+                        <input type="hidden" name="search" value="@Model.SearchQuery" />
+                        <button type="submit" class="btn @(isSelected ? "btn-selected" : "")">
+                            @(isSelected ? "✓ Обрано в збірку" : "+ Додати в збірку")
+                        </button>
+                    </form>
+                </div>
+            </div>
+        }
+    </div>
+}
+
+@if (Model.PowerSupplies.Any())
+{
+    <h2 class="section-heading">
+        <span>Блоки живлення (Power Supplies)</span>
+        <span style="font-size: 0.9rem; color: #64748b;">Знайдено: @Model.PowerSupplies.Count</span>
+    </h2>
+    <div class="components-grid">
+        @foreach (var psu in Model.PowerSupplies)
+        {
+            bool isSelected = Model.SelectedPowerSupply?.Name == psu.Name;
+            bool enoughForCurrentTdp = psu.HasEnoughPower(Model.SelectedTotalTdpWatts);
+            <div class="card component-card @(isSelected ? "selected-card" : "")">
+                <div>
+                    <div class="comp-header">
+                        <div>
+                            <span class="comp-brand">@psu.Manufacturer</span>
+                            <div class="comp-name">@psu.Name</div>
+                        </div>
+                        <div class="comp-price">@psu.Price.ToString("N0") грн</div>
+                    </div>
+
+                    <ul class="specs-list">
+                        <li><span class="spec-key">Номінальна потужність:</span> <span class="spec-val">@psu.Wattage Вт</span></li>
+                        <li><span class="spec-key">Сертифікат ефективності:</span> <span class="spec-val">@psu.EfficiencyRating</span></li>
+                        <li><span class="spec-key">Орієнтовний ККД:</span> <span class="spec-val">~@psu.GetEfficiencyPercentage()%</span></li>
+                        <li>
+                            <span class="spec-key">Запас під обрані деталі (+20%):</span>
+                            @if (enoughForCurrentTdp)
+                            {
+                                <span class="badge-ok">Достатньо (@psu.Wattage Вт)</span>
+                            }
+                            else
+                            {
+                                <span class="badge-error">Мало для @Model.SelectedTotalTdpWatts Вт TDP</span>
+                            }
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="card-footer">
+                    <span class="score-pill">Індекс БЖ: @psu.GetPerformanceScore()</span>
+                    <form asp-controller="Catalog" asp-action="SelectComponent" method="post">
+                        <input type="hidden" name="componentType" value="PSU" />
+                        <input type="hidden" name="name" value="@psu.Name" />
+                        <input type="hidden" name="category" value="@Model.SelectedCategory" />
+                        <input type="hidden" name="socket" value="@Model.SelectedSocket" />
+                        <input type="hidden" name="ramType" value="@Model.SelectedRamType" />
+                        <input type="hidden" name="search" value="@Model.SearchQuery" />
+                        <button type="submit" class="btn @(isSelected ? "btn-selected" : "")">
+                            @(isSelected ? "✓ Обрано в збірку" : "+ Додати в збірку")
+                        </button>
+                    </form>
+                </div>
+            </div>
+        }
+    </div>
+}
+
+@if (!Model.AllFilteredComponents.Any())
+{
+    <div class="card" style="text-align: center; padding: 32px;">
+        <h3>За обраними параметрами фільтрації деталей не знайдено</h3>
+        <p style="color: #64748b; margin-top: 6px;">Спробуйте змінити сокет, тип ОЗП або очистити пошуковий запит.</p>
+    </div>
+}

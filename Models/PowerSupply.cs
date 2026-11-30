@@ -1,1 +1,61 @@
+namespace PCBuilderStudio.Models;
 
+public class PowerSupply : HardwareComponent
+{
+    public int Wattage { get; set; }
+    public string EfficiencyRating { get; set; }
+
+    public int MaxWattage => Wattage;
+    public int NominalPowerWatts => Wattage;
+    public string Certificate => EfficiencyRating;
+
+    public PowerSupply(
+        string name,
+        string manufacturer,
+        decimal price,
+        int wattage,
+        string efficiencyRating)
+        : base(name, manufacturer, price)
+    {
+        Wattage = wattage;
+        EfficiencyRating = efficiencyRating;
+    }
+
+    public override int GetTdpWatts() => 0;
+
+    public override int GetPerformanceScore()
+    {
+        double efficiencyBonus = GetEfficiencyPercentage() / 100.0;
+        return (int)Math.Round(Wattage * efficiencyBonus);
+    }
+
+    public int GetEfficiencyPercentage()
+    {
+        if (EfficiencyRating.Contains("Titanium", StringComparison.OrdinalIgnoreCase)) return 96;
+        if (EfficiencyRating.Contains("Platinum", StringComparison.OrdinalIgnoreCase)) return 94;
+        if (EfficiencyRating.Contains("Gold", StringComparison.OrdinalIgnoreCase)) return 90;
+        if (EfficiencyRating.Contains("Silver", StringComparison.OrdinalIgnoreCase)) return 88;
+        if (EfficiencyRating.Contains("Bronze", StringComparison.OrdinalIgnoreCase)) return 85;
+        return 80;
+    }
+
+    public bool HasEnoughPower(int totalSystemTdpWatts, double safetyReserveRatio = 1.2)
+    {
+        return Wattage >= Math.Ceiling(totalSystemTdpWatts * safetyReserveRatio);
+    }
+
+    public override string GetCompatibilityKey()
+    {
+        return $"{Wattage}W";
+    }
+
+    public string GetSpecifications()
+    {
+        return $"Потужність: {Wattage} Вт | Сертифікат: {EfficiencyRating} (ККД ~{GetEfficiencyPercentage()}%)";
+    }
+
+    public override string ToString()
+    {
+        return $"{Manufacturer} {Name} ({Wattage} Вт, {EfficiencyRating})";
+    }
+}

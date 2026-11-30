@@ -1,0 +1,58 @@
+{
+  "Version": 1,
+  "Hash": "ORohdjlQTqnyS6+mkTWcOCIp47l4WTqCpK3SOP2mWnM=",
+  "Source": "frontend",
+  "BasePath": "_content/frontend",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [
+    {
+      "Name": "frontend/wwwroot",
+      "Source": "frontend",
+      "ContentRoot": "/Users/pavlo/cs/csharp/indznew/frontend/wwwroot/",
+      "BasePath": "_content/frontend",
+      "Pattern": "**"
+    }
+  ],
+  "Assets": [
+    {
+      "Identity": "/Users/pavlo/cs/csharp/indznew/frontend/wwwroot/css/site.css",
+      "SourceId": "frontend",
+      "SourceType": "Discovered",
+      "ContentRoot": "/Users/pavlo/cs/csharp/indznew/frontend/wwwroot/",
+      "BasePath": "_content/frontend",
+      "RelativePath": "css/site.css",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "PreferTarget",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot/css/site.css"
+    },
+    {
+      "Identity": "/Users/pavlo/cs/csharp/indznew/frontend/wwwroot/js/site.js",
+      "SourceId": "frontend",
+      "SourceType": "Discovered",
+      "ContentRoot": "/Users/pavlo/cs/csharp/indznew/frontend/wwwroot/",
+      "BasePath": "_content/frontend",
+      "RelativePath": "js/site.js",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "PreferTarget",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot/js/site.js"
+    }
+  ]
+}
