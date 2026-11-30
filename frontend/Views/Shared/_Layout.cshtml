@@ -1,1 +1,33 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - PCBuilderStudio</title>
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-content">
+            <a class="brand" asp-controller="Catalog" asp-action="Index">PCBuilderStudio</a>
+            <nav class="nav-links">
+                <a asp-controller="Catalog" asp-action="Index">Каталог деталей</a>
+                <a asp-controller="Build" asp-action="Index">Поточна збірка</a>
+            </nav>
+        </div>
+    </header>
 
+    <main class="container main-content">
+        @RenderBody()
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>PCBuilderStudio &copy; 2026 — ІНДЗ</p>
+        </div>
+    </footer>
+
+    <script src="~/js/site.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
