@@ -21,7 +21,6 @@ public class CompatibilityChecker
             ActualPsuWatts = build.ResolvePsuWattage()
         };
 
-        // Запас потужності +20%
         result.RecommendedPsuWatts = (int)Math.Ceiling(result.TotalTdpWatts * 1.2);
 
         CheckCompleteness(build, result);
@@ -53,7 +52,6 @@ public class CompatibilityChecker
             return;
         }
 
-        // Очікуваний формат ключа: "SOCKET|RAM" (наприклад, "AM5|DDR5" або "LGA1700|DDR4")
         string[] cpuParts = cpuKey.Split('|', StringSplitOptions.TrimEntries);
         string[] mbParts = mbKey.Split('|', StringSplitOptions.TrimEntries);
 
