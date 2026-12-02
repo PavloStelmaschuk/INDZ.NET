@@ -45,7 +45,6 @@ public class PCBuild
             return cpuScore + gpuScore;
         }
 
-        // Базова збалансована оцінка з акцентом на відеокарту (60%) та процесор (40%)
         return (int)Math.Round(cpuScore * 0.4 + gpuScore * 0.6);
     }
 
@@ -54,7 +53,6 @@ public class PCBuild
         int score = GetTotalPerformanceScore();
         if (score <= 0) return 0;
 
-        // Проста студентська формула переведення балів у приблизний FPS (Full HD)
         return Math.Clamp(score / 10, 15, 300);
     }
 
@@ -63,7 +61,6 @@ public class PCBuild
         if (PsuWattage > 0) return PsuWattage;
         if (Psu == null) return 0;
 
-        // Якщо Учасник 1 передасть потужність у GetCompatibilityKey(), напр. "750" або "750W"
         string key = Psu.GetCompatibilityKey();
         string digits = new string(key.Where(char.IsDigit).ToArray());
         if (int.TryParse(digits, out int watts) && watts > 0)
